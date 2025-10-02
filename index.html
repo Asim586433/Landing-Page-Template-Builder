@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Template Builder</title>
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --danger: #e63946;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            display: flex;
+            margin: 2rem 0;
+            gap: 2rem;
+        }
+        
+        .sidebar {
+            flex: 0 0 250px;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .content-blocks {
+            margin-top: 1rem;
+        }
+        
+        .block-item {
+            background: var(--light);
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            cursor: move;
+            border: 1px dashed var(--gray);
+            transition: all 0.3s;
+        }
+        
+        .block-item:hover {
+            background: #e9ecef;
+            border-color: var(--primary);
+        }
+        
+        .content-area {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            min-height: 500px;
+        }
+        
+        .page-preview {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 400px;
+        }
+        
+        .block {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            position: relative;
+        }
+        
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .block-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .hero-block {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+        }
+        
+        .features-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+        }
+        
+        .cta-block {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+        }
+        
+        .footer-block {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 6px;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab {
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .template-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .template-card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .template-preview {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .template-info {
+            padding: 1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .drop-zone {
+            border: 2px dashed #ced4da;
+            border-radius: 6px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone.active {
+            border-color: var(--primary);
+            background: rgba(58, 134, 255, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .features-block {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">LandingPage Builder</div>
+                <div class="nav-links">
+                    <a href="#" id="templates-link">Templates</a>
+                    <a href="#" id="pages-link">My Pages</a>
+                    <a href="#" id="settings-link">Settings</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Content Blocks</h3>
+                <p>Drag and drop blocks to build your page</p>
+                
+                <div class="content-blocks">
+                    <div class="block-item" data-type="hero">Hero Section</div>
+                    <div class="block-item" data-type="features">Features Section</div>
+                    <div class="block-item" data-type="cta">Call to Action</div>
+                    <div class="block-item" data-type="testimonials">Testimonials</div>
+                    <div class="block-item" data-type="pricing">Pricing Table</div>
+                    <div class="block-item" data-type="contact">Contact Form</div>
+                    <div class="block-item" data-type="footer">Footer</div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" id="save-template">Save Template</button>
+                    <button class="btn btn-secondary" id="preview-page">Preview Page</button>
+                    <button class="btn btn-success" id="publish-page">Publish</button>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <h2>Landing Page Builder</h2>
+                <p>Build your landing page by dragging blocks from the sidebar</p>
+                
+                <div class="drop-zone" id="page-builder">
+                    Drag blocks here or click "Add Block"
+                </div>
+                
+                <div id="page-content">
+                    <!-- Blocks will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates Modal -->
+    <div class="modal" id="templates-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Choose a Template</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="all">All Templates</div>
+                <div class="tab" data-tab="business">Business</div>
+                <div class="tab" data-tab="portfolio">Portfolio</div>
+                <div class="tab" data-tab="ecommerce">E-commerce</div>
+            </div>
+            
+            <div class="tab-content active" id="all-templates">
+                <div class="template-list">
+                    <div class="template-card" data-template="business">
+                        <div class="template-preview">Business Template</div>
+                        <div class="template-info">
+                            <h4>Professional Business</h4>
+                            <p>Clean design for corporate websites</p>
+                            <button class="btn btn-primary use-template">Use Template</button>
+                        </div>
+                    </div>
+                    
+                    <div class="template-card" data-template="startup">
+                        <div class="template-preview">Startup Template</div>
+                        <div class="template-info">
+                            <h4>Modern Startup</h4>
+                            <p>Bold design for tech startups</p>
+                            <button class="btn btn-primary use-template">Use Template</button>
+                        </div>
+                    </div>
+                    
+                    <div class="template-card" data-template="portfolio">
+                        <div class="template-preview">Portfolio Template</div>
+                        <div class="template-info">
+                            <h4>Creative Portfolio</h4>
+                            <p>Showcase your work effectively</p>
+                            <button class="btn btn-primary use-template">Use Template</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Block Settings Modal -->
+    <div class="modal" id="block-settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="block-settings-title">Block Settings</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="block-title">Title</label>
+                <input type="text" id="block-title" placeholder="Enter block title">
+            </div>
+            
+            <div class="form-group">
+                <label for="block-content">Content</label>
+                <textarea id="block-content" rows="4" placeholder="Enter block content"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="block-background">Background Color</label>
+                <input type="color" id="block-background" value="#3a86ff">
+            </div>
+            
+            <div class="form-group">
+                <label for="block-text-color">Text Color</label>
+                <input type="color" id="block-text-color" value="#ffffff">
+            </div>
+            
+            <button class="btn btn-primary" id="save-block-settings">Save Changes</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Landing Page Builder &copy; 2023 | Built with Headless WordPress & Next.js</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const pageContent = document.getElementById('page-content');
+        const blockItems = document.querySelectorAll('.block-item');
+        const dropZone = document.getElementById('page-builder');
+        const saveTemplateBtn = document.getElementById('save-template');
+        const previewPageBtn = document.getElementById('preview-page');
+        const publishPageBtn = document.getElementById('publish-page');
+        const templatesLink = document.getElementById('templates-link');
+        const templatesModal = document.getElementById('templates-modal');
+        const blockSettingsModal = document.getElementById('block-settings-modal');
+        const closeModals = document.querySelectorAll('.close-modal');
+        const useTemplateBtns = document.querySelectorAll('.use-template');
+        const tabs = document.querySelectorAll('.tab');
+        const saveBlockSettingsBtn = document.getElementById('save-block-settings');
+        
+        // Current editing block
+        let currentEditingBlock = null;
+        
+        // Initialize drag and drop
+        blockItems.forEach(block => {
+            block.setAttribute('draggable', 'true');
+            
+            block.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', block.dataset.type);
+                dropZone.classList.add('active');
+            });
+            
+            block.addEventListener('dragend', () => {
+                dropZone.classList.remove('active');
+            });
+        });
+        
+        // Drop zone events
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('active');
+        });
+        
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('active');
+        });
+        
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('active');
+            
+            const blockType = e.dataTransfer.getData('text/plain');
+            addBlockToPage(blockType);
+        });
+        
+        // Add block to page function
+        function addBlockToPage(type) {
+            const blockId = 'block-' + Date.now();
+            let blockHTML = '';
+            
+            switch(type) {
+                case 'hero':
+                    blockHTML = `
+                        <div class="block hero-block" id="${blockId}">
+                            <div class="block-header">
+                                <h3>Hero Section</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block">Edit</button>
+                                    <button class="btn btn-danger delete-block">Delete</button>
+                                </div>
+                            </div>
+                            <h2>Welcome to Our Amazing Product</h2>
+                            <p>This is a brief description of what we offer and why it's valuable.</p>
+                            <button class="btn btn-primary">Get Started</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'features':
+                    blockHTML = `
+                        <div class="block" id="${blockId}">
+                            <div class="block-header">
+                                <h3>Features Section</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block">Edit</button>
+                                    <button class="btn btn-danger delete-block">Delete</button>
+                                </div>
+                            </div>
+                            <div class="features-block">
+                                <div class="feature-item">
+                                    <h4>Feature One</h4>
+                                    <p>Description of the first feature and its benefits.</p>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Feature Two</h4>
+                                    <p>Description of the second feature and its benefits.</p>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Feature Three</h4>
+                                    <p>Description of the third feature and its benefits.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'cta':
+                    blockHTML = `
+                        <div class="block cta-block" id="${blockId}">
+                            <div class="block-header">
+                                <h3>Call to Action</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block">Edit</button>
+                                    <button class="btn btn-danger delete-block">Delete</button>
+                                </div>
+                            </div>
+                            <h2>Ready to Get Started?</h2>
+                            <p>Join thousands of satisfied customers today.</p>
+                            <button class="btn btn-primary">Sign Up Now</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'footer':
+                    blockHTML = `
+                        <div class="block footer-block" id="${blockId}">
+                            <div class="block-header">
+                                <h3>Footer</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block">Edit</button>
+                                    <button class="btn btn-danger delete-block">Delete</button>
+                                </div>
+                            </div>
+                            <p>&copy; 2023 Your Company. All rights reserved.</p>
+                            <p>Privacy Policy | Terms of Service</p>
+                        </div>
+                    `;
+                    break;
+                    
+                default:
+                    blockHTML = `
+                        <div class="block" id="${blockId}">
+                            <div class="block-header">
+                                <h3>${type.charAt(0).toUpperCase() + type.slice(1)} Block</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block">Edit</button>
+                                    <button class="btn btn-danger delete-block">Delete</button>
+                                </div>
+                            </div>
+                            <p>This is a ${type} block. You can customize it using the edit button.</p>
+                        </div>
+                    `;
+            }
+            
+            pageContent.innerHTML += blockHTML;
+            dropZone.style.display = 'none';
+            
+            // Add event listeners to the new block buttons
+            document.getElementById(blockId).querySelector('.edit-block').addEventListener('click', () => {
+                openBlockSettings(blockId);
+            });
+            
+            document.getElementById(blockId).querySelector('.delete-block').addEventListener('click', () => {
+                document.getElementById(blockId).remove();
+                
+                // Show drop zone if no blocks left
+                if (pageContent.children.length === 0) {
+                    dropZone.style.display = 'block';
+                }
+            });
+        }
+        
+        // Open block settings modal
+        function openBlockSettings(blockId) {
+            currentEditingBlock = document.getElementById(blockId);
+            const blockTitle = currentEditingBlock.querySelector('h3').textContent;
+            
+            document.getElementById('block-settings-title').textContent = `Edit ${blockTitle}`;
+            document.getElementById('block-title').value = blockTitle;
+            
+            // Try to get content from the block
+            const contentElement = currentEditingBlock.querySelector('p, h2');
+            if (contentElement) {
+                document.getElementById('block-content').value = contentElement.textContent;
+            }
+            
+            blockSettingsModal.style.display = 'flex';
+        }
+        
+        // Save block settings
+        saveBlockSettingsBtn.addEventListener('click', () => {
+            if (currentEditingBlock) {
+                const newTitle = document.getElementById('block-title').value;
+                const newContent = document.getElementById('block-content').value;
+                const bgColor = document.getElementById('block-background').value;
+                const textColor = document.getElementById('block-text-color').value;
+                
+                // Update block title
+                currentEditingBlock.querySelector('h3').textContent = newTitle;
+                
+                // Try to update content
+                const contentElement = currentEditingBlock.querySelector('p, h2');
+                if (contentElement) {
+                    contentElement.textContent = newContent;
+                }
+                
+                // Update colors if it's a hero or cta block
+                if (currentEditingBlock.classList.contains('hero-block') || 
+                    currentEditingBlock.classList.contains('cta-block')) {
+                    currentEditingBlock.style.background = bgColor;
+                    currentEditingBlock.style.color = textColor;
+                }
+                
+                blockSettingsModal.style.display = 'none';
+            }
+        });
+        
+        // Modal controls
+        templatesLink.addEventListener('click', () => {
+            templatesModal.style.display = 'flex';
+        });
+        
+        closeModals.forEach(closeBtn => {
+            closeBtn.addEventListener('click', () => {
+                templatesModal.style.display = 'none';
+                blockSettingsModal.style.display = 'none';
+            });
+        });
+        
+        // Use template buttons
+        useTemplateBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const templateType = e.target.closest('.template-card').dataset.template;
+                loadTemplate(templateType);
+                templatesModal.style.display = 'none';
+            });
+        });
+        
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show corresponding tab content
+                const tabId = tab.dataset.tab + '-templates';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Load template function
+        function loadTemplate(templateType) {
+            // Clear current page
+            pageContent.innerHTML = '';
+            dropZone.style.display = 'none';
+            
+            // Add blocks based on template type
+            switch(templateType) {
+                case 'business':
+                    addBlockToPage('hero');
+                    addBlockToPage('features');
+                    addBlockToPage('cta');
+                    addBlockToPage('footer');
+                    break;
+                    
+                case 'startup':
+                    addBlockToPage('hero');
+                    addBlockToPage('features');
+                    addBlockToPage('testimonials');
+                    addBlockToPage('cta');
+                    addBlockToPage('footer');
+                    break;
+                    
+                case 'portfolio':
+                    addBlockToPage('hero');
+                    addBlockToPage('features');
+                    addBlockToPage('pricing');
+                    addBlockToPage('contact');
+                    addBlockToPage('footer');
+                    break;
+            }
+        }
+        
+        // Button actions
+        saveTemplateBtn.addEventListener('click', () => {
+            alert('Template saved successfully!');
+        });
+        
+        previewPageBtn.addEventListener('click', () => {
+            alert('Opening page preview in a new tab...');
+            // In a real implementation, this would open the actual page
+        });
+        
+        publishPageBtn.addEventListener('click', () => {
+            alert('Page published successfully! Your landing page is now live.');
+        });
+        
+        // Initialize with a sample block
+        window.addEventListener('DOMContentLoaded', () => {
+            addBlockToPage('hero');
+        });
+    </script>
+</body>
+</html>
