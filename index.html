@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Landing Page Template Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #3a86ff;
@@ -12,7 +13,9 @@
             --dark: #212529;
             --success: #38b000;
             --danger: #e63946;
+            --warning: #ff9e00;
             --gray: #6c757d;
+            --light-gray: #e9ecef;
         }
         
         * {
@@ -40,6 +43,9 @@
             color: white;
             padding: 1rem 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         
         nav {
@@ -51,6 +57,13 @@
         .logo {
             font-size: 1.5rem;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
         }
         
         .nav-links {
@@ -63,10 +76,12 @@
             text-decoration: none;
             font-weight: 500;
             transition: opacity 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
         }
         
-        .nav-links a:hover {
-            opacity: 0.8;
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.2);
         }
         
         .main-content {
@@ -76,11 +91,14 @@
         }
         
         .sidebar {
-            flex: 0 0 250px;
+            flex: 0 0 280px;
             background: white;
             border-radius: 8px;
             padding: 1.5rem;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
         }
         
         .content-blocks {
@@ -95,11 +113,19 @@
             cursor: move;
             border: 1px dashed var(--gray);
             transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         
         .block-item:hover {
             background: #e9ecef;
             border-color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .block-item i {
+            color: var(--primary);
         }
         
         .content-area {
@@ -112,7 +138,7 @@
         }
         
         .page-preview {
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--light-gray);
             border-radius: 8px;
             padding: 1rem;
             min-height: 400px;
@@ -121,9 +147,14 @@
         .block {
             margin-bottom: 1.5rem;
             padding: 1rem;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--light-gray);
             border-radius: 6px;
             position: relative;
+            transition: all 0.3s;
+        }
+        
+        .block:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
         
         .block-header {
@@ -131,6 +162,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light-gray);
         }
         
         .block-actions {
@@ -145,6 +178,9 @@
             cursor: pointer;
             font-weight: 500;
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
         
         .btn-primary {
@@ -165,6 +201,17 @@
         .btn-danger {
             background: var(--danger);
             color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
         }
         
         .btn:hover {
@@ -189,8 +236,20 @@
         .feature-item {
             text-align: center;
             padding: 1.5rem 1rem;
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--light-gray);
             border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
         }
         
         .cta-block {
@@ -201,12 +260,129 @@
             border-radius: 8px;
         }
         
+        .testimonials-block {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .pricing-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .pricing-plan {
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .pricing-plan.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-plan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .contact-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        .contact-info {
+            padding: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
         .footer-block {
             text-align: center;
             padding: 1.5rem;
             background: var(--dark);
             color: white;
             border-radius: 6px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
         }
         
         .form-group {
@@ -248,6 +424,7 @@
             max-width: 600px;
             max-height: 90vh;
             overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
         
         .modal-header {
@@ -255,6 +432,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
         }
         
         .close-modal {
@@ -267,7 +446,7 @@
         
         .tabs {
             display: flex;
-            border-bottom: 1px solid #e9ecef;
+            border-bottom: 1px solid var(--light-gray);
             margin-bottom: 1.5rem;
         }
         
@@ -299,10 +478,11 @@
         }
         
         .template-card {
-            border: 1px solid #e9ecef;
+            border: 1px solid var(--light-gray);
             border-radius: 8px;
             overflow: hidden;
             transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
         }
         
         .template-card:hover {
@@ -347,6 +527,53 @@
             background: rgba(58, 134, 255, 0.05);
         }
         
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--success);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(150%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            margin: 1rem 0;
+        }
+        
+        .image-placeholder i {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
         @media (max-width: 768px) {
             .main-content {
                 flex-direction: column;
@@ -354,10 +581,23 @@
             
             .sidebar {
                 flex: 1;
+                position: static;
             }
             
-            .features-block {
+            .features-block, .pricing-block {
                 grid-template-columns: 1fr;
+            }
+            
+            .contact-block {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
             }
         }
     </style>
@@ -366,11 +606,15 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo">LandingPage Builder</div>
+                <div class="logo">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>PageBuilder Pro</span>
+                </div>
                 <div class="nav-links">
-                    <a href="#" id="templates-link">Templates</a>
-                    <a href="#" id="pages-link">My Pages</a>
-                    <a href="#" id="settings-link">Settings</a>
+                    <a href="#" class="active" id="builder-link"><i class="fas fa-th"></i> Builder</a>
+                    <a href="#" id="templates-link"><i class="fas fa-layer-group"></i> Templates</a>
+                    <a href="#" id="pages-link"><i class="fas fa-file"></i> My Pages</a>
+                    <a href="#" id="settings-link"><i class="fas fa-cog"></i> Settings</a>
                 </div>
             </nav>
         </div>
@@ -379,32 +623,64 @@
     <div class="container">
         <div class="main-content">
             <div class="sidebar">
-                <h3>Content Blocks</h3>
+                <h3><i class="fas fa-cubes"></i> Content Blocks</h3>
                 <p>Drag and drop blocks to build your page</p>
                 
                 <div class="content-blocks">
-                    <div class="block-item" data-type="hero">Hero Section</div>
-                    <div class="block-item" data-type="features">Features Section</div>
-                    <div class="block-item" data-type="cta">Call to Action</div>
-                    <div class="block-item" data-type="testimonials">Testimonials</div>
-                    <div class="block-item" data-type="pricing">Pricing Table</div>
-                    <div class="block-item" data-type="contact">Contact Form</div>
-                    <div class="block-item" data-type="footer">Footer</div>
+                    <div class="block-item" data-type="hero">
+                        <i class="fas fa-star"></i>
+                        <span>Hero Section</span>
+                    </div>
+                    <div class="block-item" data-type="features">
+                        <i class="fas fa-th-large"></i>
+                        <span>Features Section</span>
+                    </div>
+                    <div class="block-item" data-type="cta">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Call to Action</span>
+                    </div>
+                    <div class="block-item" data-type="testimonials">
+                        <i class="fas fa-quote-left"></i>
+                        <span>Testimonials</span>
+                    </div>
+                    <div class="block-item" data-type="pricing">
+                        <i class="fas fa-tags"></i>
+                        <span>Pricing Table</span>
+                    </div>
+                    <div class="block-item" data-type="contact">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact Form</span>
+                    </div>
+                    <div class="block-item" data-type="footer">
+                        <i class="fas fa-shoe-prints"></i>
+                        <span>Footer</span>
+                    </div>
                 </div>
                 
                 <div style="margin-top: 2rem;">
-                    <button class="btn btn-primary" id="save-template">Save Template</button>
-                    <button class="btn btn-secondary" id="preview-page">Preview Page</button>
-                    <button class="btn btn-success" id="publish-page">Publish</button>
+                    <button class="btn btn-primary" id="save-template" style="width: 100%; margin-bottom: 0.5rem;">
+                        <i class="fas fa-save"></i> Save Template
+                    </button>
+                    <button class="btn btn-secondary" id="preview-page" style="width: 100%; margin-bottom: 0.5rem;">
+                        <i class="fas fa-eye"></i> Preview Page
+                    </button>
+                    <button class="btn btn-success" id="publish-page" style="width: 100%;">
+                        <i class="fas fa-rocket"></i> Publish
+                    </button>
                 </div>
             </div>
             
             <div class="content-area">
-                <h2>Landing Page Builder</h2>
+                <h2><i class="fas fa-edit"></i> Landing Page Builder</h2>
                 <p>Build your landing page by dragging blocks from the sidebar</p>
                 
                 <div class="drop-zone" id="page-builder">
-                    Drag blocks here or click "Add Block"
+                    <i class="fas fa-arrow-down" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>Drag blocks here to start building</h3>
+                    <p>Or choose a template to get started quickly</p>
+                    <button class="btn btn-outline" id="choose-template-btn" style="margin-top: 1rem;">
+                        <i class="fas fa-layer-group"></i> Choose a Template
+                    </button>
                 </div>
                 
                 <div id="page-content">
@@ -418,7 +694,7 @@
     <div class="modal" id="templates-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Choose a Template</h3>
+                <h3><i class="fas fa-layer-group"></i> Choose a Template</h3>
                 <button class="close-modal">&times;</button>
             </div>
             
@@ -436,7 +712,9 @@
                         <div class="template-info">
                             <h4>Professional Business</h4>
                             <p>Clean design for corporate websites</p>
-                            <button class="btn btn-primary use-template">Use Template</button>
+                            <button class="btn btn-primary use-template" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-check"></i> Use Template
+                            </button>
                         </div>
                     </div>
                     
@@ -445,7 +723,9 @@
                         <div class="template-info">
                             <h4>Modern Startup</h4>
                             <p>Bold design for tech startups</p>
-                            <button class="btn btn-primary use-template">Use Template</button>
+                            <button class="btn btn-primary use-template" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-check"></i> Use Template
+                            </button>
                         </div>
                     </div>
                     
@@ -454,7 +734,24 @@
                         <div class="template-info">
                             <h4>Creative Portfolio</h4>
                             <p>Showcase your work effectively</p>
-                            <button class="btn btn-primary use-template">Use Template</button>
+                            <button class="btn btn-primary use-template" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-check"></i> Use Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="business-templates">
+                <div class="template-list">
+                    <div class="template-card" data-template="business">
+                        <div class="template-preview">Corporate Business</div>
+                        <div class="template-info">
+                            <h4>Corporate Business</h4>
+                            <p>Professional design for established companies</p>
+                            <button class="btn btn-primary use-template" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-check"></i> Use Template
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -466,7 +763,7 @@
     <div class="modal" id="block-settings-modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="block-settings-title">Block Settings</h3>
+                <h3 id="block-settings-title"><i class="fas fa-cog"></i> Block Settings</h3>
                 <button class="close-modal">&times;</button>
             </div>
             
@@ -490,13 +787,26 @@
                 <input type="color" id="block-text-color" value="#ffffff">
             </div>
             
-            <button class="btn btn-primary" id="save-block-settings">Save Changes</button>
+            <button class="btn btn-primary" id="save-block-settings" style="width: 100%;">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
         </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text">Operation completed successfully!</span>
     </div>
 
     <footer>
         <div class="container">
             <p>Landing Page Builder &copy; 2023 | Built with Headless WordPress & Next.js</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
         </div>
     </footer>
 
@@ -509,15 +819,32 @@
         const previewPageBtn = document.getElementById('preview-page');
         const publishPageBtn = document.getElementById('publish-page');
         const templatesLink = document.getElementById('templates-link');
+        const builderLink = document.getElementById('builder-link');
         const templatesModal = document.getElementById('templates-modal');
         const blockSettingsModal = document.getElementById('block-settings-modal');
         const closeModals = document.querySelectorAll('.close-modal');
         const useTemplateBtns = document.querySelectorAll('.use-template');
         const tabs = document.querySelectorAll('.tab');
         const saveBlockSettingsBtn = document.getElementById('save-block-settings');
+        const chooseTemplateBtn = document.getElementById('choose-template-btn');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
         
         // Current editing block
         let currentEditingBlock = null;
+        let blockCounter = 0;
+        
+        // Show notification function
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = 'notification show';
+            notification.style.background = type === 'success' ? 'var(--success)' : 
+                                           type === 'error' ? 'var(--danger)' : 'var(--primary)';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
         
         // Initialize drag and drop
         blockItems.forEach(block => {
@@ -553,7 +880,7 @@
         
         // Add block to page function
         function addBlockToPage(type) {
-            const blockId = 'block-' + Date.now();
+            const blockId = 'block-' + (++blockCounter);
             let blockHTML = '';
             
             switch(type) {
@@ -561,15 +888,20 @@
                     blockHTML = `
                         <div class="block hero-block" id="${blockId}">
                             <div class="block-header">
-                                <h3>Hero Section</h3>
+                                <h3><i class="fas fa-star"></i> Hero Section</h3>
                                 <div class="block-actions">
-                                    <button class="btn btn-primary edit-block">Edit</button>
-                                    <button class="btn btn-danger delete-block">Delete</button>
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
                                 </div>
                             </div>
                             <h2>Welcome to Our Amazing Product</h2>
                             <p>This is a brief description of what we offer and why it's valuable.</p>
+                            <div class="image-placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>Hero Image</span>
+                            </div>
                             <button class="btn btn-primary">Get Started</button>
+                            <button class="btn btn-outline" style="margin-left: 10px;">Learn More</button>
                         </div>
                     `;
                     break;
@@ -578,24 +910,34 @@
                     blockHTML = `
                         <div class="block" id="${blockId}">
                             <div class="block-header">
-                                <h3>Features Section</h3>
+                                <h3><i class="fas fa-th-large"></i> Features Section</h3>
                                 <div class="block-actions">
-                                    <button class="btn btn-primary edit-block">Edit</button>
-                                    <button class="btn btn-danger delete-block">Delete</button>
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
                                 </div>
                             </div>
+                            <h2 style="text-align: center; margin-bottom: 1.5rem;">Why Choose Us</h2>
                             <div class="features-block">
                                 <div class="feature-item">
-                                    <h4>Feature One</h4>
-                                    <p>Description of the first feature and its benefits.</p>
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <h4>Fast Performance</h4>
+                                    <p>Lightning-fast loading times and smooth interactions for better user experience.</p>
                                 </div>
                                 <div class="feature-item">
-                                    <h4>Feature Two</h4>
-                                    <p>Description of the second feature and its benefits.</p>
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <h4>Secure & Reliable</h4>
+                                    <p>Enterprise-grade security and 99.9% uptime guarantee for peace of mind.</p>
                                 </div>
                                 <div class="feature-item">
-                                    <h4>Feature Three</h4>
-                                    <p>Description of the third feature and its benefits.</p>
+                                    <div class="feature-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </div>
+                                    <h4>24/7 Support</h4>
+                                    <p>Round-the-clock customer support to help you whenever you need assistance.</p>
                                 </div>
                             </div>
                         </div>
@@ -606,15 +948,143 @@
                     blockHTML = `
                         <div class="block cta-block" id="${blockId}">
                             <div class="block-header">
-                                <h3>Call to Action</h3>
+                                <h3><i class="fas fa-bullhorn"></i> Call to Action</h3>
                                 <div class="block-actions">
-                                    <button class="btn btn-primary edit-block">Edit</button>
-                                    <button class="btn btn-danger delete-block">Delete</button>
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
                                 </div>
                             </div>
                             <h2>Ready to Get Started?</h2>
-                            <p>Join thousands of satisfied customers today.</p>
-                            <button class="btn btn-primary">Sign Up Now</button>
+                            <p>Join thousands of satisfied customers today. Start your free trial now.</p>
+                            <button class="btn btn-primary" style="margin-top: 1rem;">Sign Up Now</button>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'testimonials':
+                    blockHTML = `
+                        <div class="block testimonials-block" id="${blockId}">
+                            <div class="block-header">
+                                <h3><i class="fas fa-quote-left"></i> Testimonials</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            <h2 style="text-align: center; margin-bottom: 1.5rem;">What Our Customers Say</h2>
+                            <div class="testimonial">
+                                <p>"This product has completely transformed how we work. The efficiency gains are incredible and our team is much more productive."</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">JS</div>
+                                    <div>
+                                        <strong>John Smith</strong>
+                                        <div>CEO at TechCorp</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial">
+                                <p>"I was skeptical at first, but after using this for just one week, I can't imagine going back to our old workflow. Highly recommended!"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">SD</div>
+                                    <div>
+                                        <strong>Sarah Johnson</strong>
+                                        <div>Marketing Director</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'pricing':
+                    blockHTML = `
+                        <div class="block" id="${blockId}">
+                            <div class="block-header">
+                                <h3><i class="fas fa-tags"></i> Pricing Table</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            <h2 style="text-align: center; margin-bottom: 1.5rem;">Simple, Transparent Pricing</h2>
+                            <div class="pricing-block">
+                                <div class="pricing-plan">
+                                    <div class="plan-name">Starter</div>
+                                    <div class="plan-price">$19<span>/mo</span></div>
+                                    <ul class="plan-features">
+                                        <li>Up to 5 users</li>
+                                        <li>10GB storage</li>
+                                        <li>Basic support</li>
+                                        <li>Email assistance</li>
+                                    </ul>
+                                    <button class="btn btn-outline">Get Started</button>
+                                </div>
+                                <div class="pricing-plan popular">
+                                    <div class="plan-name">Professional</div>
+                                    <div class="plan-price">$49<span>/mo</span></div>
+                                    <ul class="plan-features">
+                                        <li>Up to 20 users</li>
+                                        <li>50GB storage</li>
+                                        <li>Priority support</li>
+                                        <li>Phone & email support</li>
+                                    </ul>
+                                    <button class="btn btn-primary">Get Started</button>
+                                </div>
+                                <div class="pricing-plan">
+                                    <div class="plan-name">Enterprise</div>
+                                    <div class="plan-price">$99<span>/mo</span></div>
+                                    <ul class="plan-features">
+                                        <li>Unlimited users</li>
+                                        <li>500GB storage</li>
+                                        <li>24/7 support</li>
+                                        <li>Dedicated account manager</li>
+                                    </ul>
+                                    <button class="btn btn-outline">Contact Sales</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'contact':
+                    blockHTML = `
+                        <div class="block" id="${blockId}">
+                            <div class="block-header">
+                                <h3><i class="fas fa-envelope"></i> Contact Form</h3>
+                                <div class="block-actions">
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                            <h2 style="text-align: center; margin-bottom: 1.5rem;">Get In Touch</h2>
+                            <div class="contact-block">
+                                <div class="contact-form">
+                                    <input type="text" placeholder="Your Name">
+                                    <input type="email" placeholder="Your Email">
+                                    <input type="text" placeholder="Subject">
+                                    <textarea rows="5" placeholder="Your Message"></textarea>
+                                    <button class="btn btn-primary">Send Message</button>
+                                </div>
+                                <div class="contact-info">
+                                    <h3>Contact Information</h3>
+                                    <div class="contact-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div>123 Business Ave, Suite 100<br>New York, NY 10001</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-phone"></i>
+                                        <div>+1 (555) 123-4567</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <div>info@example.com</div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div>Mon - Fri: 9am - 5pm</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     `;
                     break;
@@ -623,31 +1093,61 @@
                     blockHTML = `
                         <div class="block footer-block" id="${blockId}">
                             <div class="block-header">
-                                <h3>Footer</h3>
+                                <h3><i class="fas fa-shoe-prints"></i> Footer</h3>
                                 <div class="block-actions">
-                                    <button class="btn btn-primary edit-block">Edit</button>
-                                    <button class="btn btn-danger delete-block">Delete</button>
+                                    <button class="btn btn-primary edit-block"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn btn-danger delete-block"><i class="fas fa-trash"></i> Delete</button>
                                 </div>
                             </div>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                                <div>
+                                    <h4>Company</h4>
+                                    <ul style="list-style: none; margin-top: 1rem;">
+                                        <li><a href="#" style="color: white; text-decoration: none;">About Us</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Careers</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Blog</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Press</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Products</h4>
+                                    <ul style="list-style: none; margin-top: 1rem;">
+                                        <li><a href="#" style="color: white; text-decoration: none;">Features</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Pricing</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Integrations</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Updates</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Support</h4>
+                                    <ul style="list-style: none; margin-top: 1rem;">
+                                        <li><a href="#" style="color: white; text-decoration: none;">Help Center</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Contact Us</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">API Documentation</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Status</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Legal</h4>
+                                    <ul style="list-style: none; margin-top: 1rem;">
+                                        <li><a href="#" style="color: white; text-decoration: none;">Privacy Policy</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Terms of Service</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">Cookie Policy</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">GDPR</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
                             <p>&copy; 2023 Your Company. All rights reserved.</p>
-                            <p>Privacy Policy | Terms of Service</p>
                         </div>
                     `;
                     break;
-                    
-                default:
-                    blockHTML = `
-                        <div class="block" id="${blockId}">
-                            <div class="block-header">
-                                <h3>${type.charAt(0).toUpperCase() + type.slice(1)} Block</h3>
-                                <div class="block-actions">
-                                    <button class="btn btn-primary edit-block">Edit</button>
-                                    <button class="btn btn-danger delete-block">Delete</button>
-                                </div>
-                            </div>
-                            <p>This is a ${type} block. You can customize it using the edit button.</p>
-                        </div>
-                    `;
             }
             
             pageContent.innerHTML += blockHTML;
@@ -660,12 +1160,15 @@
             
             document.getElementById(blockId).querySelector('.delete-block').addEventListener('click', () => {
                 document.getElementById(blockId).remove();
+                showNotification('Block deleted successfully');
                 
                 // Show drop zone if no blocks left
                 if (pageContent.children.length === 0) {
                     dropZone.style.display = 'block';
                 }
             });
+            
+            showNotification('Block added successfully');
         }
         
         // Open block settings modal
@@ -710,11 +1213,27 @@
                 }
                 
                 blockSettingsModal.style.display = 'none';
+                showNotification('Block updated successfully');
             }
         });
         
         // Modal controls
-        templatesLink.addEventListener('click', () => {
+        templatesLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            templatesModal.style.display = 'flex';
+        });
+        
+        builderLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Set active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            builderLink.classList.add('active');
+            showNotification('Switched to Builder view');
+        });
+        
+        chooseTemplateBtn.addEventListener('click', () => {
             templatesModal.style.display = 'flex';
         });
         
@@ -731,6 +1250,7 @@
                 const templateType = e.target.closest('.template-card').dataset.template;
                 loadTemplate(templateType);
                 templatesModal.style.display = 'none';
+                showNotification(`"${templateType.charAt(0).toUpperCase() + templateType.slice(1)}" template loaded`);
             });
         });
         
@@ -765,6 +1285,8 @@
                 case 'business':
                     addBlockToPage('hero');
                     addBlockToPage('features');
+                    addBlockToPage('testimonials');
+                    addBlockToPage('pricing');
                     addBlockToPage('cta');
                     addBlockToPage('footer');
                     break;
@@ -780,7 +1302,7 @@
                 case 'portfolio':
                     addBlockToPage('hero');
                     addBlockToPage('features');
-                    addBlockToPage('pricing');
+                    addBlockToPage('testimonials');
                     addBlockToPage('contact');
                     addBlockToPage('footer');
                     break;
@@ -789,21 +1311,38 @@
         
         // Button actions
         saveTemplateBtn.addEventListener('click', () => {
-            alert('Template saved successfully!');
+            showNotification('Template saved successfully!');
         });
         
         previewPageBtn.addEventListener('click', () => {
-            alert('Opening page preview in a new tab...');
+            showNotification('Opening page preview in a new tab...', 'primary');
             // In a real implementation, this would open the actual page
         });
         
         publishPageBtn.addEventListener('click', () => {
-            alert('Page published successfully! Your landing page is now live.');
+            if (pageContent.children.length === 0) {
+                showNotification('Please add at least one block before publishing', 'error');
+                return;
+            }
+            showNotification('Page published successfully! Your landing page is now live.');
         });
         
         // Initialize with a sample block
         window.addEventListener('DOMContentLoaded', () => {
+            // Add a sample hero block on initial load
             addBlockToPage('hero');
+            
+            // Set active nav link
+            builderLink.classList.add('active');
+            
+            // Test all buttons and links
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.getAttribute('href') === '#') {
+                        e.preventDefault();
+                    }
+                });
+            });
         });
     </script>
 </body>
